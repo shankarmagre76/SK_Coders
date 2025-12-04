@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spiral Movement Fixed</title>
+</head>
+<body>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, Helvetica, sans-serif;
+    }
+    .outer {
+        width: 300px;
+        height: 300px;
+        border: 2px solid black;
+        margin: 20px;
+        position: relative;
+        background-color: rgb(229, 245, 15);
+    }
+    .inner {
+        width: 30px;
+        height: 30px;
+        background: rgb(230, 11, 48);
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+    button {
+        padding: 12px 28px;
+        font-size: 17px;
+        border: none;
+        cursor: pointer;
+        font-weight: bold;
+        background: rgb(96, 184, 224);
+        color: white;
+    }
+</style>
+
+<div class="outer" id="outerBox">
+    <div class="inner" id="innerBox"></div>
+</div>
+
+<div class="buttons">
+    <button onclick="play()">Play</button>
+    <button onclick="pause()">Pause</button>
+</div>
+
+<script>
+    const box = document.getElementById("innerBox");
+    const outer = document.getElementById("outerBox");
+
+    let x = 0, y = 0;
+    let speed = 2;
+    let direction = "right";
+    let intervalId = null;
+
+    let leftBound, topBound, rightBound, bottomBound;
+
+    function initBounds() {
+        leftBound = 0;
+        topBound = 0;
+        rightBound = outer.offsetWidth - box.offsetWidth;
+        bottomBound = outer.offsetHeight - box.offsetHeight;
+
+        x = leftBound;
+        y = topBound;
+        direction = "right";
+
+        box.style.left = x + "px";
+        box.style.top = y + "px";
+    }
+
+    function move() {
+
+        if (leftBound > rightBound || topBound > bottomBound) {
+            clearInterval(intervalId);
+            intervalId = null;
+            return;
+        }
+
+        if (direction === "right") {
+            x += speed;
+            if (x >= rightBound) {
+                x = rightBound;
+                topBound += box.offsetHeight;
+                direction = "down";
+            }
+        } 
+        else if (direction === "down") {
+            y += speed;
+            if (y >= bottomBound) {
+                y = bottomBound;
+                rightBound -= box.offsetWidth;
+                direction = "left";
+            }
+        } 
+        else if (direction === "left") {
+            x -= speed;
+            if (x <= leftBound) {
+                x = leftBound;
+                bottomBound -= box.offsetHeight;
+                direction = "up";
+            }
+        } 
+        else if (direction === "up") {
+            y -= speed;
+            if (y <= topBound) {
+                y = topBound;
+                leftBound += box.offsetWidth;
+                direction = "right";
+            }
+        }
+
+        box.style.left = x + "px";
+        box.style.top = y + "px";
+
+        if (leftBound > rightBound || topBound > bottomBound) {
+            clearInterval(intervalId);
+            intervalId = null;
+        }
+    }
+
+    function play() {
+        initBounds();
+        if (!intervalId) {
+            intervalId = setInterval(move, 10);
+        }
+    }
+
+    function pause() {
+        clearInterval(intervalId);
+        intervalId = null;
+    }
+</script>
+
+</body>
+</html>

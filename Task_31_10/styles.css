@@ -1,0 +1,146 @@
+body {
+  padding: 20px;
+}
+
+.img.a { background-color: red; }
+.img.b { background-color: green; }
+.img.c { background-color: yellow; }
+.img.d { background-color: orange; }
+.img.e { background-color: purple; }
+.img.f { background-color: pink; }
+.img.g { background-color: cyan; }
+/* .container{
+    display: none;
+} */
+
+
+/* for mobile devices */
+@media screen and (max-width: 480px) {
+    .screen2{
+        display: none;
+    }
+    .container{
+        display: flex;
+        display: grid;
+        justify-content: center;
+        align-items: center;
+    }
+    .img{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        width: 200px;
+        height: 100px;
+        gap: 10px;
+        margin-bottom: 20px;
+    }
+}
+
+/* for tab */
+@media screen and (min-width: 480px) and (max-width: 768px) {
+    /* .container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center; 
+        gap: 15px;
+    }
+
+    .img {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 120px;
+        height: 120px;
+        color: black;
+    }
+
+    .grid1, .grid2, .grid3, .block1 {
+        display: contents;
+    }
+
+    .img {
+        flex: 0 0 calc(50% - 20px);
+        max-width: calc(50% - 20px);
+    } */
+
+    .container{
+        display: none;
+    }
+    .screen2{
+    display: flex;
+    display: grid;
+    justify-content: center;
+    align-items: center;
+}
+.img{
+    font-size: 40px;
+    font-weight: bold;
+}
+.a,.b,.c,.d,.e,.f,.g{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        width: 200px;
+        height: 100px;
+        gap: 10px;
+        margin-bottom: 20px;
+}
+.grida,.gridb,.gridc,.gridd{
+    display: inline-grid;
+        display: flex;
+        justify-content: center;
+        align-items: center; 
+        gap: 10px;
+}
+.a { background-color: red; }
+.b { background-color: green; }
+.c { background-color: yellow; }
+.d { background-color: orange; }
+.e { background-color: purple; }
+.f { background-color: pink; }
+.g { background-color: cyan; }
+
+}
+/* for web */
+@media screen and (min-width: 769px)  {
+    .screen2{
+        display: none;
+    }
+    .block1 {
+        display: inline-grid;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;  
+    }
+    .grid1, .grid3{
+        display: inline-grid;
+        display: flex;
+        justify-content: center;
+        align-items: center; 
+        gap: 10px; 
+        padding: 10px; 
+    }
+    .grid2 {
+        display: inline-grid;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+        padding: 10px;
+    }
+    .img{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 10px;
+        width: 200px;
+        height: 100px;
+        gap: 10px;
+    }
+    .img.d,.img.g{
+        width: 430px;
+    }
+}

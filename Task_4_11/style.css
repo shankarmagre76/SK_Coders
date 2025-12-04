@@ -1,0 +1,13 @@
+.block1{ background-color: red;}
+.block2 { background-color: green; }
+.block3 { background-color: yellow;}
+.block4 { background-color: orange; }
+.block5 { background-color: purple; }
+.block6 { background-color: pink; }
+.block7 { background-color: cyan; }
+
+
+/* .block1,.block2,.block3,.block4,.block5,.block6,.block7{
+  margin: 20px;
+  height: 100px;
+} */

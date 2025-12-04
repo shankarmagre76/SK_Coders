@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Spiral Movement Updated Names</title>
+</head>
+<body>
+<style>
+    .outer {
+        width: 300px;
+        height: 300px;
+        border: 2px solid black;
+        position: relative;
+    }
+    .inner {
+        width: 30px;
+        height: 30px;
+        border: 2px solid black;
+        background:black;
+        position: absolute;
+        top: 0;
+        left: 0;
+    }
+    button {
+        font-size: 17px;
+        cursor: pointer;
+        margin: 5px;
+    }
+</style>
+
+<div class="outer" id="boxOuter">
+    <div class="inner" id="boxInner"></div>
+</div>
+
+<div class="buttons">
+    <button id="playBtn">Play</button>
+    <button id="pauseBtn">Pause</button>
+</div>
+
+<script>
+    var innerBox = document.getElementById("boxInner");
+    var outerBox = document.getElementById("boxOuter");
+    var palybtn = document.getElementById("playBtn");
+    var pausebtn = document.getElementById("pauseBtn");
+
+    var posX = 0, posY = 0;
+    var moveSpeed = 4;
+    var moveDirection = "right";
+    var id = null;
+
+    var minX, maxX, minY, maxY;
+
+    function resetSpiral() {
+        minX = 0;
+        minY = 0;
+        maxX = outerBox.offsetWidth - innerBox.offsetWidth;
+        maxY = outerBox.offsetHeight - innerBox.offsetHeight;
+
+        posX = minX;
+        posY = minY;
+        moveDirection = "right";
+
+        innerBox.style.left = posX + "px";
+        innerBox.style.top = posY + "px";
+    }
+
+    function move() {
+
+        if (minX > maxX || minY > maxY) {
+            clearInterval(id);
+            id = null;
+            return;
+        }
+
+        if (moveDirection === "right") {
+            posX += moveSpeed;
+            if (posX >= maxX) {
+                posX = maxX;
+                minY += innerBox.offsetHeight;
+                moveDirection = "down";
+            }
+        }
+
+        else if (moveDirection === "down") {
+            posY += moveSpeed;
+            if (posY >= maxY) {
+                posY = maxY;
+                maxX -= innerBox.offsetWidth;
+                moveDirection = "left";
+            }
+        }
+
+        else if (moveDirection === "left") {
+            posX -= moveSpeed;
+            if (posX <= minX) {
+                posX = minX;
+                maxY -= innerBox.offsetHeight;
+                moveDirection = "up";
+            }
+        }
+
+        else if (moveDirection === "up") {
+            posY -= moveSpeed;
+            if (posY <= minY) {
+                posY = minY;
+                minX += innerBox.offsetWidth;
+                moveDirection = "right";
+            }
+        }
+
+        innerBox.style.left = posX + "px";
+        innerBox.style.top = posY + "px";
+    }
+
+    resetSpiral();
+
+    function startSpiral() {
+        if (!id) {
+            id = setInterval(move, 10);
+        }
+    }
+
+    function stopSpiral() {
+        clearInterval(id);
+        id = null;
+    }
+
+    palybtn.addEventListener("click", startSpiral);
+    pauseBtn.addEventListener("click", stopSpiral);
+
+</script>
+
+</body>
+</html>

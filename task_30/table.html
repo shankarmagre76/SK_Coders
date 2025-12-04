@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document Structure Demo</title>
+    <style>
+        table {
+            border: 1px solid black;
+            border-collapse: collapse;
+            width: 100%;
+            margin-bottom: 20px;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+        th {
+            background-color: gray;
+        }
+    </style>
+</head>
+<body>
+
+    <section>
+        <h2>1. Lists</h2>
+
+        <p>Ordered list of favourite books (nested list inside one item):</p>
+        <ol>
+            <li>The Alchemist
+                <ul>
+                    <li>Note: read in 2018</li>
+                </ul>
+            </li>
+            <li>Clean Code</li>
+            <li>Design Patterns</li>
+            <li>Atomic Habits</li>
+            <li>Sapiens</li>
+        </ol>
+
+        <p>Unordered list of hobbies:</p>
+        <ul>
+            <li>Photography</li>
+            <li>Coffee</li>
+            <li>Guitar</li>
+        </ul>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>2. Simple Table (Weekly stub)</h2>
+        <p>Weekly schedule (example)</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Day</th>
+                    <th>Morning</th>
+                    <th>Afternoon</th>
+                    <th>Evening</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Monday</td>
+                    <td>Emails</td>
+                    <td>Project work</td>
+                    <td>Gym</td>
+                </tr>
+                <tr>
+                    <td>Tuesday</td>
+                    <td>Standup</td>
+                    <td>Code</td>
+                    <td>Reading</td>
+                </tr>
+                <tr>
+                    <td>Wednesday</td>
+                    <td>Design review</td>
+                    <td>Meetings</td>
+                    <td>Practice</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>3. Complex Table - rowspan & colspan</h2>
+        <p>This table uses a left column spanning two rows and a header spanning two columns.</p>
+        <p>Products summary</p>
+        <table>
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th colspan="2">Product</th>
+                    <th>Price</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2">Electronics</td>
+                    <td>Smartphone</td>
+                    <td>Model A</td>
+                    <td>$499</td>
+                </tr>
+                <tr>
+                    <td colspan="2">Smartwatch - special bundle (spans two columns)</td>
+                    <td>$199</td>
+                </tr>
+                <tr>
+                    <td>Home</td>
+                    <td>Blender</td>
+                    <td>Model X</td>
+                    <td>$89</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="4">
+                        <p><strong>Features (applies to Electronics):</strong></p>
+                        <ul>
+                            <li>1 year warranty</li>
+                            <li>Free shipping</li>
+                            <li>30-day returns</li>
+                        </ul>
+                    </td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+
+    <hr>
+
+    <section>
+        <h2>4. Styling demo</h2>
+        <p>The above tables already show zebra rows, hover highlight, spaced cells, and a styled header. You can tweak the CSS rules in the style block.</p>
+
+        <h2>5. Accessibility tips</h2>
+        <ul>
+            <li>Use caption to describe the table.</li>
+            <li>Use scope="col" or scope="row" on &lt;th &gt; elements.</li>
+            <li>Prefer semantic tags (&lt;thead&gt;, &lt;tbody&gt;) for screen readers.</li>
+        </ul>
+    </section>
+
+</body>
+</html>

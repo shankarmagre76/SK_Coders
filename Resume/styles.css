@@ -1,0 +1,135 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* font-size: medium; */
+    font-family: 'Times New Roman', Times, serif;
+    /* font-weight: 1000; */
+}
+body {
+    /* font-family: Arial, sans-serif; */
+    line-height: 1.5;
+    background-color: #f4f4f4;
+    color:black;
+    padding: 20px;
+    display: flex;
+    border: 1px solid black;
+    border-radius: 10px;
+    margin-top: 20px;
+    margin-left: 300px;
+    margin-right: 300px;
+}
+/* Personal Information */
+.summary h2 {
+    border-bottom: 2px solid black;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+}
+.summary p {
+    /* margin: 5px 20px; */
+    justify-content: center;
+    display: flex;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 20px;
+}
+.intro h2 {
+    font-size: 2.5em;
+    margin-bottom: 1px;
+}
+.intro h3 {
+    font-size: 1.5em;
+    margin-bottom: 10px;
+}
+.intro p {
+    margin: 5px 0;
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+    align-items: center;
+}
+.intro a{
+    color: black;
+}
+/* Educational Qualifications */
+#education h2{
+    border-bottom: 2px solid black;
+}
+
+.education {
+    padding-top: 1rem;
+    margin-left: 30px;
+}
+.hsc, .btech {
+    margin-bottom: 15px;
+}
+.btech p, .hsc p, .ssc p{
+    padding-left: 0px;
+}
+#hsc,#ssc,#btech{
+    display: flex;
+    justify-content: space-between;
+}
+#final, #twe, #ten{
+    display: flex;
+    justify-content: space-between;
+}
+
+/* tech  stack */
+.skills h2{
+    border-bottom: 2px solid black;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    margin-top: 5px;
+    padding-top: 2px;
+}
+.skills ul {
+    padding-left: 40px;
+}
+
+/* Projects */
+#projects h2{
+    border-bottom: 2px solid black;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    margin-top: 5px;
+    padding-top: 2px;
+}
+.elearn h3{
+    padding-left:20px ;
+}
+.ul {
+    /* margin-bottom: 15px; */
+    padding-left: 40px;
+}
+.pycodeml h3{
+    padding-left: 20px;
+}
+
+/* certifications */
+#certifications h2{
+    border-bottom: 2px solid black;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    margin-top: 5px;
+    padding-top: 2px;
+}
+.certifications ul{
+    padding-left: 40px;
+}
+/* experience */
+#experience h2{
+    border-bottom: 2px solid black;
+    padding-bottom: 5px;
+    margin-bottom: 10px;
+    margin-top: 5px;
+    padding-top: 2px;
+}
+.internship h3,p{
+    padding-left: 20px;
+}
+.internship ul{
+    padding-left: 40px;
+}

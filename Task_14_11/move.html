@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box{
+            /* position: absolute;
+            left: 10px; */
+            background-color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="box" id="box">
+        SK
+    </div>
+    <div class="btn" id="btn">
+        
+    </div>
+
+    <script>
+        var box = document.getElementById('box');
+        var btn_box = document.getElementById('btn')
+        var btn = document.createElement('button');
+        btn_box.appendChild(btn);
+        btn.innerText="Move";
+        btn.style.marginTop="210px";
+
+                
+        box.style.color= "white";
+        box.style.border= " 2px solid black";
+        box.style.width="200px";
+        box.style.height="200px";
+        box.style.position="absolute";
+        box.style.left = "10px"
+
+        
+        btn.addEventListener('click', function() {
+            if (box.offsetLeft >= window.innerWidth - box.offsetWidth) {
+                var id = setInterval(function() {
+                    if (box.offsetLeft > 0) {
+                        box.style.left = (box.offsetLeft - 10) + "px";
+                        console.log(box.style.left);
+                    } 
+                    else 
+                    {
+                        clearInterval(id);
+                    }
+                }, 20);
+            }
+            else {
+                var id2 = setInterval(function() {
+                    if (box.offsetLeft < window.innerWidth - box.offsetWidth) {
+                        box.style.left = (box.offsetLeft + 10) + "px";
+                        console.log(box.style.left);
+                    } 
+                    else 
+                    {
+                        clearInterval(id2);
+                    }
+                }, 20);
+            }  
+    });
+
+    </script>
+</body>
+</html>

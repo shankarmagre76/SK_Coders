@@ -1,0 +1,5 @@
+/* App level overrides if any */
+#root {
+  min-height: 100vh;
+  width: 100%;
+}
